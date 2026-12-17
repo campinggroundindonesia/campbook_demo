@@ -64,6 +64,8 @@
       font-size: 12px;
       letter-spacing: 0.4px;
       color: #cbd5e1;
+      text-align: center;
+      padding: 0 16px;
     }
 
     @keyframes frameSpin {
@@ -88,9 +90,16 @@
 
   <script>
     let frameSplashDismissed = false;
+    const frameStatusHintTimer = setTimeout(() => {
+      if (frameSplashDismissed) return;
+      const hintEl = document.querySelector('.frame-splash-text');
+      if (hintEl) hintEl.textContent = 'Menyiapkan halaman dari server, mohon tunggu...';
+    }, 3500);
+
     function hideFrameBootSplash() {
       if (frameSplashDismissed) return;
       frameSplashDismissed = true;
+      clearTimeout(frameStatusHintTimer);
       const el = document.getElementById('frameBootSplash');
       if (!el) return;
       el.classList.add('is-hidden');
@@ -98,7 +107,8 @@
         el.style.display = 'none';
       }, 260);
     }
-    setTimeout(hideFrameBootSplash, 3200);
+
+    setTimeout(hideFrameBootSplash, 15000);
   </script>
 
 </body>
