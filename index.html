@@ -248,13 +248,28 @@
 
   <iframe 
     id="appIframe"
-    src="https://script.google.com/macros/s/AKfycbxKJlLhHZECPE6xXcUyoqfXvLnJHtD3WocbVWrOggK1Q3WbRxZxc-zAyFBSanDfnx0eDQ/exec"
+    data-src="https://script.google.com/macros/s/AKfycbz-ezx4SOAvBvjDOS1tDCLzJE_F8UhcbnWLg2DZmxqS1XkqxCUY6uSbuu6IKBcjuLexng/exec"
     loading="eager"
     allow="fullscreen; clipboard-write; camera"
     onload="hideFrameBootSplash()">
   </iframe>
 
   <script>
+    (function() {
+      const frame = document.getElementById('appIframe');
+      if (!frame) return;
+      const gasBaseUrl = (frame.getAttribute('data-src') || '').split('?')[0];
+      const hostUrl = window.location.origin + window.location.pathname;
+      const params = new URLSearchParams(window.location.search);
+      const tiket = params.get('tiket');
+
+      let finalUrl = gasBaseUrl + '?host=' + encodeURIComponent(hostUrl);
+      if (tiket) {
+        finalUrl += '&tiket=' + encodeURIComponent(tiket);
+      }
+      frame.src = finalUrl;
+    })();
+
     let frameSplashDismissed = false;
     const splashPhrases = [
       'Menyiapkan suasana sejuk untuk Anda...',
