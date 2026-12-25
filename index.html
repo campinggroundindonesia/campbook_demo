@@ -4,6 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>CAMPBOOK - X5</title>
+
+  <!-- Favicon & Preview Link WhatsApp / Media Sosial -->
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/campinggroundindonesia/asetcampbook/main/logosecuritycampbook.png">
+  <meta name="description" content="Sistem Reservasi & Booking Online Penginapan, Villa, Glamping & Camping Ground — Powered by Campbook X5.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CAMPBOOK X5 — Booking Online & Manajemen Wisata">
+  <meta property="og:description" content="Pesan kamar, villa, glamping, atau kavling camping ground secara instan dengan E-Ticket otomatis.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/campinggroundindonesia/asetcampbook/main/logosecuritycampbook.png">
+
   <link rel="preconnect" href="https://script.google.com" crossorigin>
   <link rel="dns-prefetch" href="https://script.google.com">
   <link rel="preconnect" href="https://googleusercontent.com" crossorigin>
@@ -16,9 +25,10 @@
 
     body, html {
       height: 100%;
+      height: 100dvh;
       width: 100%;
       overflow: hidden;
-      background-color: #0b0f19;
+      background-color: #061813;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
@@ -32,6 +42,7 @@
       z-index: 1;
     }
 
+    /* === SPLASH SCREEN TEMA LIBURAN KELUARGA DI ALAM === */
     #frameBootSplash {
       position: fixed;
       inset: 0;
@@ -40,72 +51,241 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      background-color: #0b0f19;
-      color: #e2e8f0;
-      transition: opacity 0.25s ease;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 25%, #123c2f 0%, #09221b 55%, #04100d 100%);
+      color: #f8fafc;
+      transition: opacity 0.4s ease;
       pointer-events: none;
+      overflow: hidden;
     }
 
     #frameBootSplash.is-hidden {
       opacity: 0;
     }
 
-    .frame-spinner {
-      width: 34px;
-      height: 34px;
-      border: 3px solid rgba(245, 158, 11, 0.25);
-      border-top-color: #f59e0b;
+    /* Bintang & Kunang-kunang */
+    .firefly {
+      position: absolute;
+      width: 4px;
+      height: 4px;
       border-radius: 50%;
-      animation: frameSpin 0.8s linear infinite;
+      background: #fde047;
+      box-shadow: 0 0 10px 2px rgba(253, 224, 71, 0.7);
+      opacity: 0;
+      animation: floatFirefly var(--d, 4s) ease-in-out var(--delay, 0s) infinite;
+    }
+
+    @keyframes floatFirefly {
+      0%, 100% { transform: translateY(0) scale(0.7); opacity: 0; }
+      40% { opacity: 0.9; }
+      70% { transform: translateY(-32px) translateX(10px) scale(1.1); opacity: 0.6; }
+    }
+
+    /* Kartu Ilustrasi Alam */
+    .nature-scene-box {
+      position: relative;
+      width: 240px;
+      max-width: 75vw;
+      margin-bottom: 18px;
+      filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.45));
+    }
+
+    .flame-outer {
+      transform-origin: 158px 118px;
+      animation: flameFlicker 0.9s ease-in-out infinite alternate;
+    }
+
+    .flame-inner {
+      transform-origin: 158px 118px;
+      animation: flameFlicker 0.6s ease-in-out infinite alternate-reverse;
+    }
+
+    .tent-glow {
+      animation: tentPulse 2.4s ease-in-out infinite;
+    }
+
+    .moon-glow {
+      animation: moonFloat 4s ease-in-out infinite;
+    }
+
+    @keyframes flameFlicker {
+      0% { transform: scale(0.92, 0.95) rotate(-2deg); opacity: 0.9; }
+      100% { transform: scale(1.08, 1.12) rotate(2deg); opacity: 1; }
+    }
+
+    @keyframes tentPulse {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes moonFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* Teks & Progress Bar */
+    .splash-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #6ee7b7;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .splash-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      text-align: center;
+      color: #ffffff;
+      margin-bottom: 6px;
     }
 
     .frame-splash-text {
-      font-size: 12px;
-      letter-spacing: 0.4px;
+      font-size: 12.5px;
       color: #cbd5e1;
       text-align: center;
-      padding: 0 16px;
+      min-height: 18px;
+      margin-bottom: 18px;
+      transition: opacity 0.25s ease;
     }
 
-    @keyframes frameSpin {
-      to { transform: rotate(360deg); }
+    .progress-track {
+      width: 220px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      position: absolute;
+      top: 0;
+      left: -45%;
+      width: 45%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10b981, #fbbf24, #f97316);
+      animation: progressSlide 1.6s ease-in-out infinite;
+    }
+
+    @keyframes progressSlide {
+      0% { left: -45%; }
+      100% { left: 100%; }
     }
   </style>
 </head>
 <body>
 
   <div id="frameBootSplash" aria-hidden="true">
-    <div class="frame-spinner"></div>
-    <div class="frame-splash-text">Menghubungkan ke Campbook X5...</div>
+    <!-- Kunang-kunang melayang -->
+    <span class="firefly" style="top:22%; left:20%; --d:3.6s; --delay:0.2s;"></span>
+    <span class="firefly" style="top:30%; right:22%; --d:4.2s; --delay:1s;"></span>
+    <span class="firefly" style="top:58%; left:28%; --d:3.2s; --delay:0.6s;"></span>
+    <span class="firefly" style="top:52%; right:26%; --d:4.6s; --delay:1.5s;"></span>
+    <span class="firefly" style="top:38%; left:50%; --d:3.8s; --delay:0.9s;"></span>
+
+    <!-- Ilustrasi Liburan Alam (Gunung, Pinus, Tenda & Api Unggun) -->
+    <div class="nature-scene-box">
+      <svg viewBox="0 0 240 145" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Bulan Sabit -->
+        <g class="moon-glow">
+          <circle cx="188" cy="30" r="14" fill="#fde68a" opacity="0.18"/>
+          <path d="M192 20C185 21 180 27 181 34C182 40 188 44 194 43C189 43 185 38 186 32C186 26 189 22 192 20Z" fill="#fef08a"/>
+        </g>
+
+        <!-- Bintang Kecil -->
+        <circle cx="48" cy="28" r="1.5" fill="#fde68a" opacity="0.8"/>
+        <circle cx="92" cy="18" r="1.8" fill="#ffffff" opacity="0.7"/>
+        <circle cx="136" cy="26" r="1.4" fill="#fde68a" opacity="0.6"/>
+
+        <!-- Siluet Pegunungan -->
+        <path d="M10 120 L68 54 L118 120 Z" fill="#0f3529"/>
+        <path d="M78 120 L146 42 L228 120 Z" fill="#134234"/>
+
+        <!-- Pohon Pinus Kiri & Kanan -->
+        <path d="M36 120 L36 112 M26 112 L36 92 L46 112 Z M28 100 L36 83 L44 100 Z" fill="#064e3b" stroke="#065f46" stroke-width="1"/>
+        <path d="M204 120 L204 112 M194 112 L204 90 L214 112 Z M196 99 L204 82 L212 99 Z" fill="#064e3b" stroke="#065f46" stroke-width="1"/>
+
+        <!-- Cahaya Hangat Tenda -->
+        <ellipse cx="102" cy="118" rx="46" ry="8" fill="#f59e0b" opacity="0.18" class="tent-glow"/>
+
+        <!-- Tenda Kemah Keluarga -->
+        <path d="M58 118 L102 62 L146 118 Z" fill="#0d9488"/>
+        <path d="M102 62 L146 118 L122 118 Z" fill="#0f766e"/>
+        <!-- Pintu Tenda Bercahaya -->
+        <path d="M88 118 L102 84 L116 118 Z" fill="#fef3c7" class="tent-glow"/>
+        <path d="M98 118 L102 96 L106 118 Z" fill="#f59e0b" opacity="0.85"/>
+        <!-- Tiang Silang Atas Tenda -->
+        <path d="M97 56 L102 63 L107 56" stroke="#fcd34d" stroke-width="2.5" stroke-linecap="round"/>
+
+        <!-- Api Unggun -->
+        <rect x="148" y="116" width="20" height="4" rx="2" fill="#78350f" transform="rotate(-10 158 118)"/>
+        <rect x="148" y="116" width="20" height="4" rx="2" fill="#92400e" transform="rotate(12 158 118)"/>
+        <path class="flame-outer" d="M158 96 C165 104, 168 112, 158 118 C148 112, 151 104, 158 96 Z" fill="#f97316"/>
+        <path class="flame-inner" d="M158 103 C162 108, 163 114, 158 117 C153 114, 154 108, 158 103 Z" fill="#fde047"/>
+
+        <!-- Garis Tanah -->
+        <rect x="16" y="118" width="208" height="3" rx="1.5" fill="#10b981" opacity="0.35"/>
+      </svg>
+    </div>
+
+    <span class="splash-badge">Liburan Keluarga di Alam</span>
+    <h1 class="splash-title">Waktunya Healing & Berkumpul</h1>
+    <div id="frameSplashText" class="frame-splash-text">Menyiapkan suasana sejuk untuk Anda...</div>
+
+    <div class="progress-track">
+      <div class="progress-fill"></div>
+    </div>
   </div>
 
   <iframe 
     id="appIframe"
-    src="https://script.google.com/macros/s/AKfycbw-Wy8YXWGNK2gOkCCSVdStNbMtmdP7y1HigTlNvN0Cc1HTDckxN-iUtsiec7LLyHsO_Q/exec"
+    src="https://script.google.com/macros/s/AKfycbwvlzgT9DN53sc3bJXgkNtgN-Z3ZrrSdQORs74wnwjqOY8qfQaAyYFpbCPWQTOUvJDgpA/exec"
     loading="eager"
-    allow="fullscreen"
+    allow="fullscreen; clipboard-write; camera"
     onload="hideFrameBootSplash()">
   </iframe>
 
   <script>
     let frameSplashDismissed = false;
-    const frameStatusHintTimer = setTimeout(() => {
+    const splashPhrases = [
+      'Menyiapkan suasana sejuk untuk Anda...',
+      'Menyalakan api unggun & membuka katalog alam...',
+      'Sebentar lagi siap, selamat berlibur bersama keluarga!'
+    ];
+    let phraseIdx = 0;
+
+    const phraseRotateTimer = setInterval(() => {
       if (frameSplashDismissed) return;
-      const hintEl = document.querySelector('.frame-splash-text');
-      if (hintEl) hintEl.textContent = 'Menyiapkan halaman dari server, mohon tunggu...';
-    }, 3500);
+      phraseIdx = (phraseIdx + 1) % splashPhrases.length;
+      const hintEl = document.getElementById('frameSplashText');
+      if (hintEl) {
+        hintEl.style.opacity = '0';
+        setTimeout(() => {
+          hintEl.textContent = splashPhrases[phraseIdx];
+          hintEl.style.opacity = '1';
+        }, 220);
+      }
+    }, 2600);
 
     function hideFrameBootSplash() {
       if (frameSplashDismissed) return;
       frameSplashDismissed = true;
-      clearTimeout(frameStatusHintTimer);
+      clearInterval(phraseRotateTimer);
       const el = document.getElementById('frameBootSplash');
       if (!el) return;
       el.classList.add('is-hidden');
       setTimeout(() => {
         el.style.display = 'none';
-      }, 260);
+      }, 420);
     }
 
     setTimeout(hideFrameBootSplash, 15000);
