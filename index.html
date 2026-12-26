@@ -9,9 +9,17 @@
   <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/campinggroundindonesia/asetcampbook/main/logosecuritycampbook.png">
   <meta name="description" content="Sistem Reservasi & Booking Online Penginapan, Villa, Glamping & Camping Ground — Powered by Campbook X5.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://campinggroundindonesia.github.io/campbook_demo/">
+  <meta property="og:site_name" content="CAMPBOOK X5">
   <meta property="og:title" content="CAMPBOOK X5 — Booking Online & Manajemen Wisata">
   <meta property="og:description" content="Pesan kamar, villa, glamping, atau kavling camping ground secara instan dengan E-Ticket otomatis.">
   <meta property="og:image" content="https://raw.githubusercontent.com/campinggroundindonesia/asetcampbook/main/logosecuritycampbook.png">
+  <meta property="og:image:secure_url" content="https://raw.githubusercontent.com/campinggroundindonesia/asetcampbook/main/logosecuritycampbook.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="600">
+  <meta property="og:image:height" content="600">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/campinggroundindonesia/asetcampbook/main/logosecuritycampbook.png">
 
   <link rel="preconnect" href="https://script.google.com" crossorigin>
   <link rel="dns-prefetch" href="https://script.google.com">
@@ -304,6 +312,25 @@
     }
 
     setTimeout(hideFrameBootSplash, 15000);
+
+    // === JEMBATAN DOMAIN HIDUP (TERIMA SINYAL ROUTE DARI APPS SCRIPT) ===
+    window.addEventListener('message', function (event) {
+      if (!event.data || event.data.type !== 'CAMPBOOK_ROUTE') return;
+
+      const slug = String(event.data.slug || '').trim().replace(/^#/, '');
+      const title = String(event.data.title || '').trim();
+
+      const baseUrl = window.location.origin + window.location.pathname + window.location.search;
+      const newUrl = slug ? `${baseUrl}#${slug}` : baseUrl;
+
+      if (window.location.href !== newUrl) {
+        window.history.replaceState(null, '', newUrl);
+      }
+
+      if (title) {
+        document.title = title;
+      }
+    });
   </script>
 
 </body>
