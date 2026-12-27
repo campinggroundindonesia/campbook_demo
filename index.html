@@ -256,7 +256,7 @@
 
   <iframe 
     id="appIframe"
-    data-src="https://script.google.com/macros/s/AKfycbwUM3bVzhHzZAtgQK-FjR4Z2WrLpbbw8dRQIQ276Hq5UuXVElVECs4QD0WW-cG4FP9M5g/exec"
+    data-src="https://script.google.com/macros/s/AKfycbxcUiFyCcmXM_sATMTBKg-3e-xbQhcdTv7Y33rMWtpYbyZ48mMATnKaLZxRwRgBFRlpuQ/exec"
     loading="eager"
     allow="fullscreen; clipboard-write; camera"
     onload="hideFrameBootSplash()">
@@ -270,10 +270,14 @@
       const hostUrl = window.location.origin + window.location.pathname;
       const params = new URLSearchParams(window.location.search);
       const tiket = params.get('tiket');
+      const initialRoute = String(window.location.hash || '').replace(/^#/, '').trim();
 
       let finalUrl = gasBaseUrl + '?host=' + encodeURIComponent(hostUrl);
       if (tiket) {
         finalUrl += '&tiket=' + encodeURIComponent(tiket);
+      }
+      if (initialRoute) {
+        finalUrl += '&route=' + encodeURIComponent(initialRoute);
       }
       frame.src = finalUrl;
     })();
@@ -313,7 +317,7 @@
 
     setTimeout(hideFrameBootSplash, 15000);
 
-    // === JEMBATAN DOMAIN HIDUP (TERIMA SINYAL ROUTE DARI APPS SCRIPT) ===
+    // === JEMBATAN DOMAIN HIDUP 2 ARAH (APPS SCRIPT <-> GITHUB PAGES) ===
     window.addEventListener('message', function (event) {
       if (!event.data || event.data.type !== 'CAMPBOOK_ROUTE') return;
 
@@ -329,6 +333,18 @@
 
       if (title) {
         document.title = title;
+      }
+    });
+
+    // Tangkap perubahan hash manual di address bar (misal ganti #beranda -> #login atau #booking/fnb)
+    window.addEventListener('hashchange', function () {
+      const frame = document.getElementById('appIframe');
+      const nextRoute = String(window.location.hash || '').replace(/^#/, '').trim();
+      if (frame && frame.contentWindow && nextRoute) {
+        frame.contentWindow.postMessage({
+          type: 'CBX_NAVIGATE_ROUTE',
+          route: nextRoute
+        }, '*');
       }
     });
   </script>
